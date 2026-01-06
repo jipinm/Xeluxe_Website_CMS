@@ -1,0 +1,851 @@
+{
+	"info": {
+		"_postman_id": "xeluxe-public-api-2025",
+		"name": "Xeluxe Public API",
+		"description": "Public API endpoints for Xeluxe CMS - Frontend consumption without authentication.\n\n**Base URL**: Use the `{{base_url}}` variable (e.g., http://localhost or https://admin.xeluxe.com)\n\n**Features**:\n- No authentication required\n- CORS enabled\n- 5-minute HTTP cache\n- Slug-based fetching\n- JSON responses\n\n**Version**: 1.0.0\n**Last Updated**: November 2025",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Settings",
+			"item": [
+				{
+					"name": "Get All Settings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/settings.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"settings.php"
+							]
+						},
+						"description": "Fetch all site-wide settings grouped by category (general, contact, social_media, etc.)"
+					},
+					"response": []
+				}
+			],
+			"description": "Site configuration and settings endpoints"
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "List All Services",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/services.php?action=list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"services.php"
+							],
+							"query": [
+								{
+									"key": "action",
+									"value": "list"
+								}
+							]
+						},
+						"description": "Get all active services with their categories, ordered by display order"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service by Slug (Query Param)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/services.php?action=get&slug=fire-safety-engineering",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"services.php"
+							],
+							"query": [
+								{
+									"key": "action",
+									"value": "get"
+								},
+								{
+									"key": "slug",
+									"value": "fire-safety-engineering",
+									"description": "Replace with actual service slug"
+								}
+							]
+						},
+						"description": "Fetch a single service by its slug using query parameter"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service by Slug (Path-based)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/services.php/fire-safety-engineering",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"services.php",
+								"fire-safety-engineering"
+							]
+						},
+						"description": "Fetch a single service using clean URL path structure"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/service.php?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"service.php"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "Service ID"
+								}
+							]
+						},
+						"description": "Fetch a single service by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/service-categories.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"service-categories.php"
+							]
+						},
+						"description": "Get all active service categories"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service Categories List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/service-categories-list.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"service-categories-list.php"
+							]
+						},
+						"description": "Get simplified list of service categories"
+					},
+					"response": []
+				}
+			],
+			"description": "Service management endpoints"
+		},
+		{
+			"name": "Projects",
+			"item": [
+				{
+					"name": "List All Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/projects.php?action=list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"projects.php"
+							],
+							"query": [
+								{
+									"key": "action",
+									"value": "list"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"disabled": true,
+									"description": "Limit results"
+								},
+								{
+									"key": "featured",
+									"value": "1",
+									"disabled": true,
+									"description": "Filter by featured (1 or 0)"
+								}
+							]
+						},
+						"description": "Get all active projects with optional filtering by featured status and limit"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Featured Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/featured-projects.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"featured-projects.php"
+							]
+						},
+						"description": "Get all featured and active projects with category information"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project by Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/projects.php?action=get&slug=project-slug",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"projects.php"
+							],
+							"query": [
+								{
+									"key": "action",
+									"value": "get"
+								},
+								{
+									"key": "slug",
+									"value": "project-slug",
+									"description": "Replace with actual project slug"
+								}
+							]
+						},
+						"description": "Fetch a single project by its slug"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/project.php?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"project.php"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "Project ID"
+								}
+							]
+						},
+						"description": "Fetch a single project by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/project-categories.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"project-categories.php"
+							]
+						},
+						"description": "Get all active project categories (sectors)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project Sectors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/project-sectors.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"project-sectors.php"
+							]
+						},
+						"description": "Get all project sectors (alternative endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Featured Sectors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/featured-sectors.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"featured-sectors.php"
+							]
+						},
+						"description": "Get all featured project sectors/categories"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Sector by Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/sector.php?slug=sector-slug",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"sector.php"
+							],
+							"query": [
+								{
+									"key": "slug",
+									"value": "sector-slug",
+									"description": "Replace with actual sector slug"
+								}
+							]
+						},
+						"description": "Fetch a single sector by its slug"
+					},
+					"response": []
+				}
+			],
+			"description": "Project and portfolio endpoints"
+		},
+		{
+			"name": "Blog",
+			"item": [
+				{
+					"name": "List All Blog Posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/blogs.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"blogs.php"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10",
+									"disabled": true,
+									"description": "Limit results"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true,
+									"description": "Page number"
+								}
+							]
+						},
+						"description": "Get all active blog posts with pagination support"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog Post by Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/blog.php?slug=blog-post-slug",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"blog.php"
+							],
+							"query": [
+								{
+									"key": "slug",
+									"value": "blog-post-slug",
+									"description": "Replace with actual blog post slug"
+								}
+							]
+						},
+						"description": "Fetch a single blog post by its slug with full content and related posts"
+					},
+					"response": []
+				}
+			],
+			"description": "Blog and insights endpoints"
+		},
+		{
+			"name": "Careers",
+			"item": [
+				{
+					"name": "List All Job Postings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/careers.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"careers.php"
+							],
+							"query": [
+								{
+									"key": "department_id",
+									"value": "1",
+									"disabled": true,
+									"description": "Filter by department"
+								},
+								{
+									"key": "location_id",
+									"value": "1",
+									"disabled": true,
+									"description": "Filter by location"
+								},
+								{
+									"key": "experience_level_id",
+									"value": "1",
+									"disabled": true,
+									"description": "Filter by experience level"
+								},
+								{
+									"key": "employment_type",
+									"value": "Full-time",
+									"disabled": true,
+									"description": "Full-time, Part-time, Contract, Internship"
+								},
+								{
+									"key": "status",
+									"value": "Open",
+									"disabled": true,
+									"description": "Open, Closed, Draft"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true,
+									"description": "Page number"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"disabled": true,
+									"description": "Items per page (max 100)"
+								}
+							]
+						},
+						"description": "Get all active job postings with filtering and pagination support"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Job by Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/career.php?slug=job-slug",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"career.php"
+							],
+							"query": [
+								{
+									"key": "slug",
+									"value": "job-slug",
+									"description": "Replace with actual job slug"
+								}
+							]
+						},
+						"description": "Fetch a single job posting by its slug"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Job Application",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "job_id",
+									"value": "1",
+									"description": "Job ID (required)",
+									"type": "text"
+								},
+								{
+									"key": "full_name",
+									"value": "John Doe",
+									"description": "Full name (required)",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "john.doe@example.com",
+									"description": "Email address (required)",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+1234567890",
+									"description": "Phone number (required)",
+									"type": "text"
+								},
+								{
+									"key": "cover_letter",
+									"value": "I am interested in this position...",
+									"description": "Cover letter (optional)",
+									"type": "text"
+								},
+								{
+									"key": "resume",
+									"description": "Resume/CV file - PDF, DOC, DOCX (max 5MB, required)",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/public-api/apply-job.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"apply-job.php"
+							]
+						},
+						"description": "Submit a job application with resume upload"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Departments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/departments.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"departments.php"
+							]
+						},
+						"description": "Get all active departments"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/locations.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"locations.php"
+							]
+						},
+						"description": "Get all active locations"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Experience Levels",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/experience-levels.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"experience-levels.php"
+							]
+						},
+						"description": "Get all active experience levels"
+					},
+					"response": []
+				}
+			],
+			"description": "Career and job posting endpoints"
+		},
+		{
+			"name": "About Us",
+			"item": [
+				{
+					"name": "Get About Us Content",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/about-us.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"about-us.php"
+							]
+						},
+						"description": "Get complete About Us content including company info, leadership, team members, and values"
+					},
+					"response": []
+				}
+			],
+			"description": "Company information endpoints"
+		},
+		{
+			"name": "Clients & Recognition",
+			"item": [
+				{
+					"name": "Get Clients",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/clients.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"clients.php"
+							]
+						},
+						"description": "Get all active client logos"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Recognitions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/recognitions.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"recognitions.php"
+							]
+						},
+						"description": "Get all active recognitions, awards, and certifications"
+					},
+					"response": []
+				}
+			],
+			"description": "Clients and recognition endpoints"
+		},
+		{
+			"name": "SEO & Metadata",
+			"item": [
+				{
+					"name": "Get SEO Data by Page",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/seo.php?page=home",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"seo.php"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "home",
+									"description": "Page identifier (e.g., home, about, services, contact)"
+								}
+							]
+						},
+						"description": "Get SEO metadata for a specific page including meta tags, Open Graph, Twitter Cards, and Schema.org"
+					},
+					"response": []
+				},
+				{
+					"name": "Get SEO Data (Alternative)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/seo-data.php?page_identifier=home",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"seo-data.php"
+							],
+							"query": [
+								{
+									"key": "page_identifier",
+									"value": "home",
+									"description": "Page identifier"
+								}
+							]
+						},
+						"description": "Alternative endpoint for fetching SEO data"
+					},
+					"response": []
+				}
+			],
+			"description": "SEO and metadata endpoints"
+		},
+		{
+			"name": "Contact & Locations",
+			"item": [
+				{
+					"name": "Get Office Addresses",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/public-api/addresses.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"addresses.php"
+							]
+						},
+						"description": "Get all active office locations and addresses"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Contact Form",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"+1234567890\",\n  \"company\": \"Acme Corporation\",\n  \"service\": \"Fire Safety Engineering\",\n  \"message\": \"I would like to inquire about your services...\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/public-api/contact-form.php",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"public-api",
+								"contact-form.php"
+							]
+						},
+						"description": "Submit a contact form enquiry\n\n**Required fields**: name, email, phone, message\n**Optional fields**: company, service"
+					},
+					"response": []
+				}
+			],
+			"description": "Contact and location endpoints"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost",
+			"type": "string",
+			"description": "Base URL for the API. Update this to your domain (e.g., https://admin.xeluxe.com or http://localhost)"
+		}
+	]
+}

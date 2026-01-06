@@ -1,0 +1,40 @@
+# Xeluxe Admin CMS - Uploads Directory Security
+
+# Allow direct access to image and document files
+<FilesMatch "\.(jpg|jpeg|png|gif|svg|avif|pdf)$">
+    Require all granted
+</FilesMatch>
+
+# Deny execution of PHP files
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory browsing
+Options -Indexes
+
+# Set proper MIME types
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType image/svg+xml .svg
+    AddType image/avif .avif
+    AddType application/pdf .pdf
+</IfModule>
+
+# Set cache headers for better performance
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/avif "access plus 1 month"
+    ExpiresByType application/pdf "access plus 3 months"
+</IfModule>
+
+# Compress files
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
